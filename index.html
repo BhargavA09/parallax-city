@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PARALLAX — The City That Forks | Bhargav Patel</title>
+<meta name="description" content="A living probability city: every decision forks into 2,000 universes. Watch them grow as a city.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#05060f;color:#eef0ff;overflow-x:hidden}
+a{color:#8be9ff}header{padding:28px 22px 10px;max-width:1280px;margin:auto}
+h1{font-size:clamp(38px,7vw,84px);line-height:.92;margin:0;letter-spacing:-.04em}h1 span{background:linear-gradient(90deg,#8be9ff,#c792ff,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9bce0;max-width:780px;font-size:18px;line-height:1.55}.badge{display:inline-block;border:1px solid #34386b;border-radius:999px;padding:6px 11px;color:#cdd2ff;background:#101331;font-size:13px}
+main{max-width:1280px;margin:auto;padding:16px 22px 34px;display:grid;grid-template-columns:320px 1fr;gap:16px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid #2b2f5e;border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+label{display:block;font-size:13px;color:#c7caef;margin:16px 0 6px}select,input[type=range]{width:100%}select{background:#0d1029;color:#fff;border:1px solid #34386b;border-radius:10px;padding:11px}
+button{background:linear-gradient(90deg,#6d5cff,#00b4ff);color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:800;width:100%;cursor:pointer;margin-top:18px}
+button.secondary{background:#171a3d;border:1px solid #34386b}
+canvas{width:100%;height:560px;display:block;border-radius:16px;background:radial-gradient(900px 420px at 70% -10%,#2a1b5e,transparent),linear-gradient(#070822,#0b1030 58%,#05060f)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#0c0f2a;border:1px solid #2b2f5e;border-radius:14px;padding:13px}.stat b{font-size:24px;display:block}.stat span{color:#aeb3dd;font-size:12px}
+.small{font-size:13px;color:#aeb3dd;line-height:1.55}.live{border-left:3px solid #39d98a;padding-left:10px}.warn{border-left-color:#ffd166}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:#c7caef;font-size:13px;margin-top:10px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+footer{max-width:1280px;margin:auto;padding:0 22px 34px;color:#9aa0cf}
+</style></head><body>
+<header><span class="badge">✦ An original interactive universe · zero dependencies</span>
+<h1>PARALLAX<br><span>The City That Forks</span></h1>
+<p class="sub">Every decision creates a city of possible futures. Pick a decision, bend uncertainty, then travel through time while <b>2,000 simulated universes</b> grow into buildings — bright towers for thriving timelines, dark ruins for the ones that failed.</p>
+<p class="small">Built by <b>Bhargav Patel</b> · Full-stack engineer · React / TypeScript / Node.js / .NET · <a href="https://bharg-patel.vercel.app/">Portfolio</a> · <a href="https://github.com/BhargavA09">GitHub</a></p></header>
+
+<main>
+<section class="card" aria-label="Controls">
+<h2>🎛️ Decision Console</h2>
+<label for="decision">Choose a fork in reality</label>
+<select id="decision">
+<option value="product">🚀 Launch a product</option>
+<option value="career">🧭 Change career direction</option>
+<option value="invest">📈 Invest in a bold idea</option>
+<option value="learn">🧠 Master a hard skill</option>
+<option value="create">🎨 Create something public</option>
+</select>
+<label>Effort / consistency <b id="effortV"></b></label><input id="effort" type="range" min="0" max="100" value="72">
+<label>Uncertainty <b id="uncV"></b></label><input id="unc" type="range" min="5" max="100" value="48">
+<label>Risk appetite <b id="riskV"></b></label><input id="risk" type="range" min="0" max="100" value="55">
+<label>Time horizon <b id="yearsV"></b></label><input id="years" type="range" min="1" max="15" value="7">
+<label>🦋 Butterfly effect — one tiny change</label><input id="butterfly" type="range" min="-50" max="50" value="0">
+<button id="run">▶ Fork the universe</button>
+<button id="play" class="secondary">⏯ Travel through time</button>
+<p class="small">Seeded simulation: same settings = same city, every time. Change one slider and watch reality re-route.</p>
+<div class="small live" id="live">📡 Live weather: loading Open-Meteo…</div>
+</section>
+
+<section class="card">
+<canvas id="city" width="1100" height="560" aria-label="Animated probability city"></canvas>
+<label>🕰️ Time machine — year <b id="yearV">0</b></label><input id="time" type="range" min="0" max="100" value="100">
+<div class="legend"><span><i class="dot" style="background:#39d98a"></i> Thriving</span><span><i class="dot" style="background:#ffd166"></i> Surviving</span><span><i class="dot" style="background:#ff5c7a"></i> Collapsed</span><span>🏙️ Building height = timeline value</span></div>
+<div class="stats">
+<div class="stat"><b id="pSuccess">—</b><span>P(thriving universe)</span></div>
+<div class="stat"><b id="ev">—</b><span>Expected value index</span></div>
+<div class="stat"><b id="median">—</b><span>Median universe</span></div>
+<div class="stat"><b id="var95">—</b><span>VaR 95% downside</span></div>
+</div>
+<p class="small" id="story"></p>
+<p class="small">⚠️ Honest labelling: this is a <b>simulation for exploration</b>, not a prediction and not financial advice. Live weather is real only when labelled with source + timestamp; otherwise the city uses clearly-marked simulated weather.</p>
+</section>
+</main>
+<footer>PARALLAX — probability you can walk through. Monte Carlo · seeded RNG · percentile districts · butterfly sensitivity · live free weather (Open-Meteo).</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function normal(rng){let u=0,v=0;while(!u)u=rng();while(!v)v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const presets={product:{mu:.16,vol:.42,label:"launch a product"},career:{mu:.11,vol:.30,label:"change career direction"},invest:{mu:.09,vol:.38,label:"invest in a bold idea"},learn:{mu:.14,vol:.22,label:"master a hard skill"},create:{mu:.12,vol:.45,label:"create something public"}};
+let paths=[],buildings=[],weather={mode:"simulated",code:0,temp:null},playing=false,frame=0;
+function simulate(){
+ const d=$("decision").value,effort=+$("effort").value,unc=+$("unc").value,risk=+$("risk").value,years=+$("years").value,bf=+$("butterfly").value;
+ $("effortV").textContent=effort+"%";$("uncV").textContent=unc+"%";$("riskV").textContent=risk+"%";$("yearsV").textContent=years+" yrs";
+ const seed=hash([d,effort,unc,risk,years,bf].join("|")),rng=mulberry32(seed),p=presets[d];
+ const mu=p.mu+(effort-50)*.0022+(risk-50)*.0012+bf*.0015;
+ const vol=p.vol*(0.45+unc/100)*(0.7+risk/140);
+ paths=[];
+ for(let i=0;i<2000;i++){let v=100;const trail=[v];for(let y=0;y<years;y++){v*=Math.exp((mu-vol*vol/2)+vol*normal(rng));v=Math.max(1,v);trail.push(v)}paths.push(trail)}
+ const finals=paths.map(x=>x[x.length-1]).sort((a,b)=>a-b);
+ const q=f=>finals[Math.min(finals.length-1,Math.floor(f*finals.length))];
+ const ev=finals.reduce((a,b)=>a+b,0)/finals.length,med=q(.5),pSucc=finals.filter(x=>x>=160).length/finals.length*100,var95=100-q(.05);
+ $("pSuccess").textContent=pSucc.toFixed(1)+"%";$("ev").textContent=ev.toFixed(0);$("median").textContent=med.toFixed(0);$("var95").textContent=(var95>0?"−":"+")+Math.abs(var95).toFixed(0);
+ $("story").textContent=`In 2,000 universes where you ${p.label} for ${years} years, the median city ends at index ${med.toFixed(0)} (today = 100), ${pSucc.toFixed(1)}% thrive above 160, and the worst 5% fall to ${q(.05).toFixed(0)} or below. Effort raises the skyline; uncertainty widens the gap between towers and ruins.`;
+ // buildings sampled evenly across sorted outcomes, shuffled positions deterministically
+ const brng=mulberry32(seed^0x9e3779b9);buildings=[];
+ for(let i=0;i<110;i++){const idx=Math.floor(i/110*1999),final=finals[idx];buildings.push({x:20+brng()*1060,w:10+brng()*22,final,phase:brng()*6.28,windows:Array.from({length:18},()=>brng())})}
+ buildings.sort((a,b)=>a.x-b.x);draw();
+}
+function draw(){
+ const c=$("city"),x=c.getContext("2d"),t=+$("time").value/100,years=+$("years").value;
+ $("yearV").textContent=(t*years).toFixed(1);
+ x.clearRect(0,0,1100,560);
+ // moon + stars
+ const srng=mulberry32(42);x.fillStyle="#fff";for(let i=0;i<130;i++){x.globalAlpha=.25+srng()*.7;x.fillRect(srng()*1100,srng()*260,1.6,1.6)}x.globalAlpha=1;
+ x.beginPath();x.arc(965,82,34,0,7);x.fillStyle="#f6e7b8";x.fill();x.beginPath();x.arc(950,72,30,0,7);x.fillStyle="#0a0d2b";x.fill();
+ // fork lines from origin
+ x.strokeStyle="rgba(139,233,255,.20)";for(let i=0;i<9;i++){x.beginPath();x.moveTo(70,500);x.quadraticCurveTo(420,430-i*28,760+i*34,300-i*18);x.stroke()}
+ // buildings
+ for(const b of buildings){
+   const growth=Math.pow(t,.75),h=Math.min(430,Math.max(18,(Math.log(b.final)*62-210)*growth+30));
+   const col=b.final>=160?"#39d98a":b.final>=90?"#ffd166":"#ff5c7a";
+   x.fillStyle="rgba(12,16,45,.96)";x.strokeStyle=col;x.lineWidth=1.2;
+   x.fillRect(b.x,500-h,b.w,h);x.strokeRect(b.x,500-h,b.w,h);
+   x.fillStyle=col;x.fillRect(b.x,500-h,b.w,3);
+   for(let i=0;i<b.windows.length;i++){if(b.windows[i]<t*.9){x.globalAlpha=.35+b.windows[i]*.6;x.fillRect(b.x+3+(i%3)*(b.w/3),500-h+12+Math.floor(i/3)*22,3,5)}}x.globalAlpha=1;
+ }
+ // ground + moving citizens (agents)
+ x.fillStyle="#080a20";x.fillRect(0,500,1100,60);x.strokeStyle="#34386b";x.beginPath();x.moveTo(0,500);x.lineTo(1100,500);x.stroke();
+ for(let i=0;i<42;i++){const px=(i*83+frame*(1+(i%4)*.35))%1120-10,py=518+(i%4)*9;x.fillStyle=i%3?"#8be9ff":"#ffd166";x.beginPath();x.arc(px,py,2.4,0,7);x.fill()}
+ // weather particles
+ const rainy=[51,53,55,61,63,65,80,81,82].includes(weather.code),snowy=[71,73,75,77,85,86].includes(weather.code);
+ if(rainy||snowy){x.strokeStyle=snowy?"rgba(255,255,255,.85)":"rgba(139,233,255,.65)";for(let i=0;i<110;i++){const px=(i*97+frame*3)%1100,py=(i*61+frame*(snowy?1.2:7))%520;x.beginPath();x.moveTo(px,py);x.lineTo(px+(snowy?2:-3),py+(snowy?2:11));x.stroke()}}
+ x.fillStyle="#eef0ff";x.font="700 15px system-ui";x.fillText(`Year ${(t*years).toFixed(1)} · ${weather.mode==="live"?"LIVE weather":"SIMULATED weather"}${weather.temp!=null?" · "+weather.temp+"°C":""}`,22,34);
+}
+async function liveWeather(){
+ try{
+  const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=42.05&longitude=-82.60&current=temperature_2m,weather_code&timezone=America%2FToronto");
+  if(!r.ok)throw new Error(r.status);const j=await r.json();
+  weather={mode:"live",code:j.current.weather_code,temp:j.current.temperature_2m};
+  $("live").innerHTML=`📡 <b>LIVE</b> Leamington weather ${j.current.temperature_2m}°C · code ${j.current.weather_code}<br>Source: Open-Meteo · ${j.current.time} America/Toronto`;
+ }catch(e){weather={mode:"simulated",code:61,temp:null};$("live").classList.add("warn");$("live").innerHTML="📡 Live weather unavailable — city is using <b>simulated rain</b> (not live data). Source attempted: Open-Meteo."}
+ draw();
+}
+for(const id of["decision","effort","unc","risk","years","butterfly"])$(id).addEventListener("input",simulate);
+$("time").addEventListener("input",draw);$("run").onclick=()=>{$("time").value=100;simulate()};
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"⏸ Pause time":"⏯ Travel through time"};
+setInterval(()=>{frame++;if(playing){let v=+$("time").value+1;if(v>100)v=0;$("time").value=v}draw()},50);
+// self-tests (console)
+console.assert(Math.abs(mulberry32(1)()-mulberry32(1)())<1e-12,"seeded RNG reproducible");
+simulate();liveWeather();
+</script></body></html>
