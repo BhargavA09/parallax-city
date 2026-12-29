@@ -1,29 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PARALLAX — The City That Forks | Bhargav Patel</title>
-<meta name="description" content="A living probability city: every decision forks into 2,000 universes. Watch them grow as a city.">
+<meta name="description" content="A living probability city: every decision forks into 2,000 universes. Share your exact universe by link.">
+<meta property="og:title" content="PARALLAX — The City That Forks">
+<meta property="og:description" content="Don't read my résumé. Walk through my probability city — 2,000 universes, one shareable seed.">
+<meta name="theme-color" content="#05060f">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#05060f;color:#eef0ff;overflow-x:hidden}
-a{color:#8be9ff}header{padding:28px 22px 10px;max-width:1280px;margin:auto}
-h1{font-size:clamp(38px,7vw,84px);line-height:.92;margin:0;letter-spacing:-.04em}h1 span{background:linear-gradient(90deg,#8be9ff,#c792ff,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#b9bce0;max-width:780px;font-size:18px;line-height:1.55}.badge{display:inline-block;border:1px solid #34386b;border-radius:999px;padding:6px 11px;color:#cdd2ff;background:#101331;font-size:13px}
-main{max-width:1280px;margin:auto;padding:16px 22px 34px;display:grid;grid-template-columns:320px 1fr;gap:16px}
-@media(max-width:900px){main{grid-template-columns:1fr}}
-.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid #2b2f5e;border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-label{display:block;font-size:13px;color:#c7caef;margin:16px 0 6px}select,input[type=range]{width:100%}select{background:#0d1029;color:#fff;border:1px solid #34386b;border-radius:10px;padding:11px}
-button{background:linear-gradient(90deg,#6d5cff,#00b4ff);color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:800;width:100%;cursor:pointer;margin-top:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#eef0ff;--mut:#b9bce0;--line:#2b2f5e;--cyan:#8be9ff;--gold:#ffd166;--green:#39d98a;--pink:#ff5c7a}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#05060f;color:var(--ink);overflow-x:hidden}
+a{color:var(--cyan)}header{padding:28px 22px 8px;max-width:1280px;margin:auto}
+h1{font-size:clamp(38px,7vw,84px);line-height:.92;margin:0;letter-spacing:-.04em}
+h1 span{background:linear-gradient(90deg,var(--cyan),#c792ff,var(--gold),var(--cyan));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:220% 0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pop{0%{transform:scale(.92);opacity:.4}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes slideup{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.sub{color:var(--mut);max-width:800px;font-size:18px;line-height:1.55}
+.badge{display:inline-block;border:1px solid #34386b;border-radius:999px;padding:6px 11px;color:#cdd2ff;background:#101331;font-size:13px;animation:floaty 5s ease-in-out infinite}
+main{max-width:1280px;margin:auto;padding:16px 22px 34px;display:grid;grid-template-columns:330px 1fr;gap:16px;align-items:start}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:slideup .6s ease both}
+.card:nth-child(2){animation-delay:.08s}
+label{display:block;font-size:13px;color:#c7caef;margin:15px 0 6px}
+select,input[type=text]{width:100%;background:#0d1029;color:#fff;border:1px solid #34386b;border-radius:10px;padding:11px;font-size:15px}
+input[type=range]{width:100%;height:34px;accent-color:#6d5cff;cursor:pointer;touch-action:pan-y}
+button{background:linear-gradient(90deg,#6d5cff,#00b4ff);color:white;border:0;border-radius:12px;padding:13px 14px;font-weight:800;width:100%;cursor:pointer;margin-top:12px;font-size:15px;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}button:active{transform:scale(.98)}
 button.secondary{background:#171a3d;border:1px solid #34386b}
-canvas{width:100%;height:560px;display:block;border-radius:16px;background:radial-gradient(900px 420px at 70% -10%,#2a1b5e,transparent),linear-gradient(#070822,#0b1030 58%,#05060f)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{background:#0c0f2a;border:1px solid #2b2f5e;border-radius:14px;padding:13px}.stat b{font-size:24px;display:block}.stat span{color:#aeb3dd;font-size:12px}
-.small{font-size:13px;color:#aeb3dd;line-height:1.55}.live{border-left:3px solid #39d98a;padding-left:10px}.warn{border-left-color:#ffd166}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+canvas{width:100%;height:auto;aspect-ratio:1100/560;display:block;border-radius:16px;background:#070822;cursor:crosshair;touch-action:manipulation}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.stat{background:#0c0f2a;border:1px solid var(--line);border-radius:14px;padding:13px}
+.stat b{font-size:24px;display:block}.stat span{color:#aeb3dd;font-size:12px}.stat.pop{animation:pop .45s ease}
+.small{font-size:13px;color:#aeb3dd;line-height:1.55}.live{border-left:3px solid var(--green);padding-left:10px;margin-top:14px}.warn{border-left-color:var(--gold)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:#c7caef;font-size:13px;margin-top:10px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.seedbox{display:flex;gap:8px;margin-top:8px}.seedbox input{flex:1;min-width:0;font-size:12px}.seedbox button{width:auto;margin:0;padding:10px 13px;white-space:nowrap}
+.ach{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ach div{border:1px solid var(--line);border-radius:12px;padding:9px;font-size:12px;color:#8f94c4;background:#0a0d26;transition:all .3s}
+.ach div.on{color:#fff;border-color:var(--gold);background:linear-gradient(160deg,#2a2107,#14102e);box-shadow:0 0 18px rgba(255,209,102,.18)}
+.ach b{display:block;font-size:13px}
+#inspector{margin-top:12px;border:1px dashed #4a4f8f;border-radius:14px;padding:12px;background:#0a0d26;font-size:14px;line-height:1.55}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,90px);background:linear-gradient(90deg,#2a2107,#171a3d);border:1px solid var(--gold);color:#fff;border-radius:16px;padding:14px 18px;font-weight:700;box-shadow:0 18px 50px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,1.4,.4,1);z-index:50;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
 footer{max-width:1280px;margin:auto;padding:0 22px 34px;color:#9aa0cf}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px 12px 28px}header{padding:20px 14px 4px}.sub{font-size:16px}button{padding:15px}}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.ach{grid-template-columns:1fr 1fr}canvas{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><span class="badge">✦ An original interactive universe · zero dependencies</span>
+<header><span class="badge">✦ An original interactive universe · zero dependencies · 🔇 sound-free</span>
 <h1>PARALLAX<br><span>The City That Forks</span></h1>
-<p class="sub">Every decision creates a city of possible futures. Pick a decision, bend uncertainty, then travel through time while <b>2,000 simulated universes</b> grow into buildings — bright towers for thriving timelines, dark ruins for the ones that failed.</p>
-<p class="small">Built by <b>Bhargav Patel</b> · Full-stack engineer · React / TypeScript / Node.js / .NET · <a href="https://bharg-patel.vercel.app/">Portfolio</a> · <a href="https://github.com/BhargavA09">GitHub</a></p></header>
+<p class="sub">Every decision creates a city of possible futures. Pick a decision, bend uncertainty, then travel through time while <b>2,000 simulated universes</b> grow into buildings — bright towers for thriving timelines, dark ruins for the ones that failed. <b>Tap any building</b> to inspect its universe. <b>Share your exact city</b> with one link.</p>
+<p class="small">Built by <b>Bhargav Patel</b> · Full-stack engineer · React / TypeScript / Node.js / .NET · <a href="https://bharg-patel.vercel.app/">Portfolio</a> · <a href="https://github.com/BhargavA09">GitHub</a> · <span id="tests">🧪 self-tests running…</span></p></header>
 
 <main>
 <section class="card" aria-label="Controls">
@@ -36,99 +63,246 @@ footer{max-width:1280px;margin:auto;padding:0 22px 34px;color:#9aa0cf}
 <option value="learn">🧠 Master a hard skill</option>
 <option value="create">🎨 Create something public</option>
 </select>
-<label>Effort / consistency <b id="effortV"></b></label><input id="effort" type="range" min="0" max="100" value="72">
-<label>Uncertainty <b id="uncV"></b></label><input id="unc" type="range" min="5" max="100" value="48">
-<label>Risk appetite <b id="riskV"></b></label><input id="risk" type="range" min="0" max="100" value="55">
-<label>Time horizon <b id="yearsV"></b></label><input id="years" type="range" min="1" max="15" value="7">
-<label>🦋 Butterfly effect — one tiny change</label><input id="butterfly" type="range" min="-50" max="50" value="0">
+<label>Effort / consistency <b id="effortV"></b></label><input id="effort" type="range" min="0" max="100" value="72" aria-label="Effort">
+<label>Uncertainty <b id="uncV"></b></label><input id="unc" type="range" min="5" max="100" value="48" aria-label="Uncertainty">
+<label>Risk appetite <b id="riskV"></b></label><input id="risk" type="range" min="0" max="100" value="55" aria-label="Risk appetite">
+<label>Time horizon <b id="yearsV"></b></label><input id="years" type="range" min="1" max="15" value="7" aria-label="Time horizon years">
+<label>🦋 Butterfly effect — one tiny change <b id="bfV"></b></label><input id="butterfly" type="range" min="-50" max="50" value="0" aria-label="Butterfly effect">
 <button id="run">▶ Fork the universe</button>
-<button id="play" class="secondary">⏯ Travel through time</button>
-<p class="small">Seeded simulation: same settings = same city, every time. Change one slider and watch reality re-route.</p>
+<div class="btnrow"><button id="play" class="secondary">⏯ Travel time</button><button id="daynight" class="secondary">🌗 Auto day/night</button></div>
+<div class="btnrow"><button id="random" class="secondary">🎲 Random universe</button><button id="share" class="secondary">🔗 Copy share link</button></div>
+<label for="seedlink">🌌 Your universe seed — anyone opening this sees your exact city</label>
+<div class="seedbox"><input id="seedlink" type="text" readonly aria-label="Shareable universe link"><button id="copy2">Copy</button></div>
+<p class="small">Seed <b id="seedcode">—</b> · same seed + settings = same city, every time, on every device. No sound, ever — the city is silent by design.</p>
 <div class="small live" id="live">📡 Live weather: loading Open-Meteo…</div>
+<h3 style="margin:20px 0 0">🏆 Achievements <span class="small" id="achcount"></span></h3>
+<div class="ach" id="achievements"></div>
 </section>
 
 <section class="card">
-<canvas id="city" width="1100" height="560" aria-label="Animated probability city"></canvas>
-<label>🕰️ Time machine — year <b id="yearV">0</b></label><input id="time" type="range" min="0" max="100" value="100">
-<div class="legend"><span><i class="dot" style="background:#39d98a"></i> Thriving</span><span><i class="dot" style="background:#ffd166"></i> Surviving</span><span><i class="dot" style="background:#ff5c7a"></i> Collapsed</span><span>🏙️ Building height = timeline value</span></div>
+<canvas id="city" width="1100" height="560" aria-label="Animated probability city. Tap a building to inspect its universe."></canvas>
+<label>🕰️ Time machine — year <b id="yearV">0</b> · <span id="phaseV">night</span></label><input id="time" type="range" min="0" max="100" value="100" aria-label="Time machine year">
+<div class="legend"><span><i class="dot" style="background:#39d98a"></i> Thriving</span><span><i class="dot" style="background:#ffd166"></i> Surviving</span><span><i class="dot" style="background:#ff5c7a"></i> Collapsed</span><span>🏙️ Height = timeline value</span><span>👆 Tap a building</span></div>
 <div class="stats">
 <div class="stat"><b id="pSuccess">—</b><span>P(thriving universe)</span></div>
 <div class="stat"><b id="ev">—</b><span>Expected value index</span></div>
 <div class="stat"><b id="median">—</b><span>Median universe</span></div>
 <div class="stat"><b id="var95">—</b><span>VaR 95% downside</span></div>
 </div>
+<div id="inspector">🔭 <b>Universe inspector:</b> tap any tower or ruin and I'll tell you that timeline's story — its final index, percentile, and fate.</div>
 <p class="small" id="story"></p>
 <p class="small">⚠️ Honest labelling: this is a <b>simulation for exploration</b>, not a prediction and not financial advice. Live weather is real only when labelled with source + timestamp; otherwise the city uses clearly-marked simulated weather.</p>
 </section>
 </main>
-<footer>PARALLAX — probability you can walk through. Monte Carlo · seeded RNG · percentile districts · butterfly sensitivity · live free weather (Open-Meteo).</footer>
+<footer>PARALLAX — probability you can walk through. Monte Carlo · seeded RNG · shareable universe seeds · citizens · day/night · achievements · live free weather (Open-Meteo).</footer>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function normal(rng){let u=0,v=0;while(!u)u=rng();while(!v)v=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+function mix(c1,c2,t){return c1.map((v,i)=>Math.round(lerp(v,c2[i],t)))}
+const rgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
 const presets={product:{mu:.16,vol:.42,label:"launch a product"},career:{mu:.11,vol:.30,label:"change career direction"},invest:{mu:.09,vol:.38,label:"invest in a bold idea"},learn:{mu:.14,vol:.22,label:"master a hard skill"},create:{mu:.12,vol:.45,label:"create something public"}};
-let paths=[],buildings=[],weather={mode:"simulated",code:0,temp:null},playing=false,frame=0;
+let buildings=[],weather={mode:"simulated",code:0,temp:null},playing=false,frame=0,animT=1,selected=null,particles=[],dnMode="auto",seedSalt="";
+const explored=new Set(),unlocked=new Set(JSON.parse(localStorage.getItem("parallax-ach")||"[]"));
+const citizens=[];{const r=mulberry32(777),names=["Ava","Leo","Mia","Noah","Zoe","Eli","Ivy","Sam","Nia","Max","Rue","Kai"];
+ for(let i=0;i<36;i++)citizens.push({x:r()*1100,lane:i%4,speed:.35+r()*1.1,dir:r()>.5?1:-1,hue:[190,45,150,275,350][i%5],name:names[i%12],bob:r()*6.28});}
+const bubbles=["my timeline thrives ✨","effort compounds","another fork?","median is fine too","🦋 did that do it?","seed me!","year 7 already?","towers > ruins"];
+
+/* ---------- shareable seed URL ---------- */
+function settings(){return{d:$("decision").value,e:+$("effort").value,u:+$("unc").value,r:+$("risk").value,y:+$("years").value,b:+$("butterfly").value,s:seedSalt}}
+function seedOf(s){return hash([s.d,s.e,s.u,s.r,s.y,s.b,s.s].join("|"))}
+function shareURL(){const s=settings(),p=new URLSearchParams({d:s.d,e:s.e,u:s.u,r:s.r,y:s.y,b:s.b});if(s.s)p.set("s",s.s);
+ return location.origin+location.pathname+"?"+p.toString()}
+function syncURL(){const u=shareURL();$("seedlink").value=u;$("seedcode").textContent="#"+seedOf(settings()).toString(36).toUpperCase();
+ try{history.replaceState(null,"",u)}catch(_){}}
+function loadFromURL(){const p=new URLSearchParams(location.search);if(![...p.keys()].length)return false;
+ if(presets[p.get("d")])$("decision").value=p.get("d");
+ const set=(id,k,lo,hi)=>{const v=parseFloat(p.get(k));if(Number.isFinite(v))$(id).value=clamp(v,lo,hi)};
+ set("effort","e",0,100);set("unc","u",5,100);set("risk","r",0,100);set("years","y",1,15);set("butterfly","b",-50,50);
+ seedSalt=(p.get("s")||"").slice(0,24);return true}
+async function copyShare(){syncURL();const u=$("seedlink").value;
+ try{await navigator.clipboard.writeText(u);toast("🔗 Universe link copied — share your exact city!")}
+ catch(_){$("seedlink").select();document.execCommand&&document.execCommand("copy");toast("🔗 Link selected — copy it to share your city")}
+ unlock("sharer")}
+
+/* ---------- achievements ---------- */
+const ACH=[["firstfork","🌱 First Fork","Fork your first universe"],["explorer","🧭 Multiverse Explorer","Try all 5 decisions"],
+["butterfly","🦋 Butterfly Whisperer","Push the butterfly to an extreme"],["optimist","🌆 Skyline Optimist","Reach 60%+ thriving universes"],
+["survivor","🛡️ Ruin Walker","Median survives brutal uncertainty"],["longgame","🕰️ Long Game","Simulate a 15-year horizon"],
+["sharer","🔗 Universe Sharer","Copy a shareable seed link"],["inspector","🔭 Timeline Inspector","Tap a building to inspect it"]];
+function renderAch(){$("achievements").innerHTML=ACH.map(([id,t,d])=>`<div class="${unlocked.has(id)?"on":""}"><b>${unlocked.has(id)?t:"🔒 "+t.slice(2)}</b>${d}</div>`).join("");
+ $("achcount").textContent=`· ${unlocked.size}/${ACH.length}`}
+let toastTimer;function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3400)}
+function unlock(id){if(unlocked.has(id))return;unlocked.add(id);try{localStorage.setItem("parallax-ach",JSON.stringify([...unlocked]))}catch(_){}
+ const a=ACH.find(x=>x[0]===id);if(a)toast("🏆 Achievement unlocked: "+a[1]);renderAch();burst(550,180,26)}
+
+/* ---------- simulation ---------- */
+let lastStats=null;
 function simulate(){
- const d=$("decision").value,effort=+$("effort").value,unc=+$("unc").value,risk=+$("risk").value,years=+$("years").value,bf=+$("butterfly").value;
- $("effortV").textContent=effort+"%";$("uncV").textContent=unc+"%";$("riskV").textContent=risk+"%";$("yearsV").textContent=years+" yrs";
- const seed=hash([d,effort,unc,risk,years,bf].join("|")),rng=mulberry32(seed),p=presets[d];
- const mu=p.mu+(effort-50)*.0022+(risk-50)*.0012+bf*.0015;
- const vol=p.vol*(0.45+unc/100)*(0.7+risk/140);
- paths=[];
- for(let i=0;i<2000;i++){let v=100;const trail=[v];for(let y=0;y<years;y++){v*=Math.exp((mu-vol*vol/2)+vol*normal(rng));v=Math.max(1,v);trail.push(v)}paths.push(trail)}
- const finals=paths.map(x=>x[x.length-1]).sort((a,b)=>a-b);
- const q=f=>finals[Math.min(finals.length-1,Math.floor(f*finals.length))];
- const ev=finals.reduce((a,b)=>a+b,0)/finals.length,med=q(.5),pSucc=finals.filter(x=>x>=160).length/finals.length*100,var95=100-q(.05);
- $("pSuccess").textContent=pSucc.toFixed(1)+"%";$("ev").textContent=ev.toFixed(0);$("median").textContent=med.toFixed(0);$("var95").textContent=(var95>0?"−":"+")+Math.abs(var95).toFixed(0);
- $("story").textContent=`In 2,000 universes where you ${p.label} for ${years} years, the median city ends at index ${med.toFixed(0)} (today = 100), ${pSucc.toFixed(1)}% thrive above 160, and the worst 5% fall to ${q(.05).toFixed(0)} or below. Effort raises the skyline; uncertainty widens the gap between towers and ruins.`;
- // buildings sampled evenly across sorted outcomes, shuffled positions deterministically
+ const s=settings(),p=presets[s.d];explored.add(s.d);
+ $("effortV").textContent=s.e+"%";$("uncV").textContent=s.u+"%";$("riskV").textContent=s.r+"%";$("yearsV").textContent=s.y+" yrs";$("bfV").textContent=(s.b>0?"+":"")+s.b;
+ const seed=seedOf(s),rng=mulberry32(seed);
+ const mu=p.mu+(s.e-50)*.0022+(s.r-50)*.0012+s.b*.0015,vol=p.vol*(0.45+s.u/100)*(0.7+s.r/140);
+ const finals=[];
+ for(let i=0;i<2000;i++){let v=100;for(let y=0;y<s.y;y++){v*=Math.exp((mu-vol*vol/2)+vol*normal(rng));v=Math.max(1,v)}finals.push(v)}
+ finals.sort((a,b)=>a-b);
+ const q=f=>finals[Math.min(1999,Math.floor(f*2000))];
+ const ev=finals.reduce((a,b)=>a+b,0)/2000,med=q(.5),pSucc=finals.filter(x=>x>=160).length/20,var95=100-q(.05);
+ lastStats={ev,med,pSucc,var95,q05:q(.05)};
+ $("pSuccess").textContent=pSucc.toFixed(1)+"%";$("ev").textContent=ev.toFixed(0);$("median").textContent=med.toFixed(0);
+ $("var95").textContent=(var95>0?"−":"+")+Math.abs(var95).toFixed(0);
+ document.querySelectorAll(".stat").forEach((el,i)=>{el.classList.remove("pop");void el.offsetWidth;setTimeout(()=>el.classList.add("pop"),i*70)});
+ $("story").textContent=`In 2,000 universes where you ${p.label} for ${s.y} years, the median city ends at index ${med.toFixed(0)} (today = 100), ${pSucc.toFixed(1)}% thrive above 160, and the worst 5% fall to ${q(.05).toFixed(0)} or below. Effort raises the skyline; uncertainty widens the gap between towers and ruins.`;
  const brng=mulberry32(seed^0x9e3779b9);buildings=[];
- for(let i=0;i<110;i++){const idx=Math.floor(i/110*1999),final=finals[idx];buildings.push({x:20+brng()*1060,w:10+brng()*22,final,phase:brng()*6.28,windows:Array.from({length:18},()=>brng())})}
- buildings.sort((a,b)=>a.x-b.x);draw();
+ for(let i=0;i<110;i++){const idx=Math.floor(i/110*1999);buildings.push({x:20+brng()*1040,w:10+brng()*22,final:finals[idx],pct:idx/20,phase:brng()*6.28,delay:brng()*.45,windows:Array.from({length:18},()=>brng())})}
+ buildings.sort((a,b)=>a.x-b.x);selected=null;animT=reduced?1:0;syncURL();
+ unlock("firstfork");if(explored.size>=5)unlock("explorer");if(Math.abs(s.b)>=45)unlock("butterfly");
+ if(pSucc>=60)unlock("optimist");if(s.u>=85&&med>=90)unlock("survivor");if(s.y>=15)unlock("longgame");
 }
+function burst(x,y,n){if(reduced)return;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1+Math.random()*3.4;
+ particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.6,life:1,hue:[45,190,150,275][i%4]})}}
+
+/* ---------- rendering: day/night, citizens, weather ---------- */
+function phase(){ // 0=midnight .25=sunrise .5=noon .75=sunset
+ if(dnMode==="day")return .5;if(dnMode==="night")return 0;
+ return ((frame/ (reduced?1:1400)) + (+$("time").value)/100*.5) % 1}
 function draw(){
- const c=$("city"),x=c.getContext("2d"),t=+$("time").value/100,years=+$("years").value;
+ const c=$("city"),x=c.getContext("2d"),t=+$("time").value/100,years=+$("years").value,ph=phase();
+ const day=clamp(Math.sin(ph*Math.PI*2-Math.PI/2)*.5+.5,0,1); // 0 night → 1 noon
  $("yearV").textContent=(t*years).toFixed(1);
- x.clearRect(0,0,1100,560);
- // moon + stars
- const srng=mulberry32(42);x.fillStyle="#fff";for(let i=0;i<130;i++){x.globalAlpha=.25+srng()*.7;x.fillRect(srng()*1100,srng()*260,1.6,1.6)}x.globalAlpha=1;
- x.beginPath();x.arc(965,82,34,0,7);x.fillStyle="#f6e7b8";x.fill();x.beginPath();x.arc(950,72,30,0,7);x.fillStyle="#0a0d2b";x.fill();
- // fork lines from origin
- x.strokeStyle="rgba(139,233,255,.20)";for(let i=0;i<9;i++){x.beginPath();x.moveTo(70,500);x.quadraticCurveTo(420,430-i*28,760+i*34,300-i*18);x.stroke()}
- // buildings
+ $("phaseV").textContent=day>.75?"☀️ day":day>.35?(ph<.5?"🌅 dawn":"🌇 dusk"):"🌙 night";
+ // sky
+ const sky=x.createLinearGradient(0,0,0,560);
+ sky.addColorStop(0,rgb(mix([5,6,26],[64,140,220],day)));sky.addColorStop(.6,rgb(mix([11,16,48],[150,200,240],day)));sky.addColorStop(1,rgb(mix([5,6,15],[220,190,160],day*.7)));
+ x.fillStyle=sky;x.fillRect(0,0,1100,560);
+ // aurora (night only)
+ if(day<.45){x.globalAlpha=(.45-day)*.9;for(let k=0;k<3;k++){x.beginPath();for(let px=0;px<=1100;px+=28){const py=52+k*26+Math.sin(px/160+frame/55+k)*20;px?x.lineTo(px,py):x.moveTo(px,py)}
+  x.strokeStyle=["#39d98a","#8be9ff","#c792ff"][k];x.lineWidth=13;x.stroke()}x.globalAlpha=1}
+ // stars twinkle
+ const srng=mulberry32(42);for(let i=0;i<130;i++){const sx=srng()*1100,sy=srng()*260,tw=.5+.5*Math.sin(frame/18+i);
+  x.globalAlpha=(1-day)*(.25+srng()*.7)*tw;x.fillStyle="#fff";x.fillRect(sx,sy,1.7,1.7)}x.globalAlpha=1;
+ // shooting star occasionally
+ if(!reduced&&day<.5&&frame%420<26){const p=(frame%420)/26,sx=180+p*560,sy=44+p*130;
+  const g=x.createLinearGradient(sx-90,sy-22,sx,sy);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(1,"#fff");
+  x.strokeStyle=g;x.lineWidth=2.4;x.beginPath();x.moveTo(sx-90,sy-22);x.lineTo(sx,sy);x.stroke()}
+ // sun & moon on an arc
+ const ang=ph*Math.PI*2-Math.PI/2,sunX=550+Math.cos(ang)*470,sunY=430+Math.sin(ang)*360;
+ if(sunY<520){const g=x.createRadialGradient(sunX,sunY,4,sunX,sunY,90);g.addColorStop(0,"rgba(255,220,120,.95)");g.addColorStop(1,"rgba(255,220,120,0)");
+  x.fillStyle=g;x.beginPath();x.arc(sunX,sunY,90,0,7);x.fill();x.fillStyle="#ffd166";x.beginPath();x.arc(sunX,sunY,27,0,7);x.fill()}
+ const mAng=ang+Math.PI,moonX=550+Math.cos(mAng)*470,moonY=430+Math.sin(mAng)*360;
+ if(moonY<520){x.beginPath();x.arc(moonX,moonY,30,0,7);x.fillStyle="#f6e7b8";x.fill();
+  x.beginPath();x.arc(moonX-13,moonY-8,26,0,7);x.fillStyle=rgb(mix([8,10,38],[90,160,225],day));x.fill()}
+ // drifting clouds
+ x.fillStyle=`rgba(255,255,255,${.10+day*.35})`;
+ for(let i=0;i<6;i++){const cx=((i*230+frame*(.14+i*.05))%1300)-100,cy=52+i*30;
+  x.beginPath();x.ellipse(cx,cy,58,15,0,0,7);x.ellipse(cx+36,cy+5,42,12,0,0,7);x.fill()}
+ // fork lines, pulsing
+ x.strokeStyle=`rgba(139,233,255,${.13+.09*Math.sin(frame/24)})`;x.lineWidth=1.4;
+ for(let i=0;i<9;i++){x.beginPath();x.moveTo(70,500);x.quadraticCurveTo(420,430-i*28,760+i*34,300-i*18);x.stroke()}
+ // buildings grow with staggered easing
+ if(animT<1)animT=Math.min(1,animT+.016);
  for(const b of buildings){
-   const growth=Math.pow(t,.75),h=Math.min(430,Math.max(18,(Math.log(b.final)*62-210)*growth+30));
+   const local=clamp((animT-b.delay)/(1-b.delay),0,1),ease=1-Math.pow(1-local,3);
+   const growth=Math.pow(t,.75)*ease,h=Math.min(430,Math.max(14,(Math.log(b.final)*62-210)*growth+30));
    const col=b.final>=160?"#39d98a":b.final>=90?"#ffd166":"#ff5c7a";
-   x.fillStyle="rgba(12,16,45,.96)";x.strokeStyle=col;x.lineWidth=1.2;
-   x.fillRect(b.x,500-h,b.w,h);x.strokeRect(b.x,500-h,b.w,h);
-   x.fillStyle=col;x.fillRect(b.x,500-h,b.w,3);
-   for(let i=0;i<b.windows.length;i++){if(b.windows[i]<t*.9){x.globalAlpha=.35+b.windows[i]*.6;x.fillRect(b.x+3+(i%3)*(b.w/3),500-h+12+Math.floor(i/3)*22,3,5)}}x.globalAlpha=1;
+   const sway=reduced?0:Math.sin(frame/46+b.phase)*.7;
+   x.fillStyle=rgb(mix([12,16,45],[52,64,105],day));x.strokeStyle=col;x.lineWidth=selected===b?3:1.2;
+   x.fillRect(b.x+sway,500-h,b.w,h);x.strokeRect(b.x+sway,500-h,b.w,h);
+   x.fillStyle=col;x.fillRect(b.x+sway,500-h,b.w,3);
+   if(b.final>=300){x.globalAlpha=.55+.45*Math.sin(frame/14+b.phase);x.fillStyle="#fff";x.beginPath();x.arc(b.x+b.w/2,494-h,2.6,0,7);x.fill();x.globalAlpha=1}
+   for(let i=0;i<b.windows.length;i++){if(b.windows[i]<t*.9){
+     const lit=(1-day)*(.35+b.windows[i]*.65)+day*.18,fl=.75+.25*Math.sin(frame/30+i*2.1+b.phase);
+     x.globalAlpha=clamp(lit*fl,0,1);x.fillStyle=day>.6?"#dff2ff":"#ffe9a8";
+     x.fillRect(b.x+sway+3+(i%3)*(b.w/3),500-h+12+Math.floor(i/3)*22,3,5)}}x.globalAlpha=1;
  }
- // ground + moving citizens (agents)
- x.fillStyle="#080a20";x.fillRect(0,500,1100,60);x.strokeStyle="#34386b";x.beginPath();x.moveTo(0,500);x.lineTo(1100,500);x.stroke();
- for(let i=0;i<42;i++){const px=(i*83+frame*(1+(i%4)*.35))%1120-10,py=518+(i%4)*9;x.fillStyle=i%3?"#8be9ff":"#ffd166";x.beginPath();x.arc(px,py,2.4,0,7);x.fill()}
+ // ground
+ x.fillStyle=rgb(mix([8,10,32],[38,52,66],day));x.fillRect(0,500,1100,60);
+ x.strokeStyle="#4a4f8f";x.beginPath();x.moveTo(0,500);x.lineTo(1100,500);x.stroke();
+ x.strokeStyle="rgba(255,209,102,.5)";x.setLineDash([16,14]);x.lineDashOffset=reduced?0:-frame*1.4;
+ x.beginPath();x.moveTo(0,540);x.lineTo(1100,540);x.stroke();x.setLineDash([]);
+ // citizens: walk, bob, tiny legs, occasional speech
+ for(const ct of citizens){
+   if(!reduced){ct.x+=ct.speed*ct.dir;if(ct.x>1115){ct.x=-15}if(ct.x<-15){ct.x=1115}}
+   const py=514+ct.lane*10,bob=reduced?0:Math.abs(Math.sin(frame/7+ct.bob))*2.2;
+   x.strokeStyle=`hsl(${ct.hue} 90% ${62+day*14}%)`;x.lineWidth=2;
+   const step=reduced?0:Math.sin(frame/6+ct.bob)*3.4;
+   x.beginPath();x.moveTo(ct.x,py+6-bob);x.lineTo(ct.x+step,py+12);x.moveTo(ct.x,py+6-bob);x.lineTo(ct.x-step,py+12);x.stroke();
+   x.fillStyle=`hsl(${ct.hue} 90% ${62+day*14}%)`;x.beginPath();x.arc(ct.x,py-bob,3,0,7);x.fill();
+   x.fillRect(ct.x-2,py+2-bob,4,5);
+ }
+ if(!reduced){const talker=citizens[Math.floor(frame/300)%citizens.length];
+  if(frame%300<150){const msg=bubbles[Math.floor(frame/300)%bubbles.length];
+   x.font="600 12px system-ui";const w=x.measureText(msg).width+16,bx=clamp(talker.x-w/2,6,1100-w-6),by=452+talker.lane*10;
+   x.fillStyle="rgba(10,13,38,.92)";x.strokeStyle="#4a4f8f";x.beginPath();x.roundRect(bx,by,w,24,9);x.fill();x.stroke();
+   x.fillStyle="#eef0ff";x.fillText(msg,bx+8,by+16)}}
  // weather particles
  const rainy=[51,53,55,61,63,65,80,81,82].includes(weather.code),snowy=[71,73,75,77,85,86].includes(weather.code);
- if(rainy||snowy){x.strokeStyle=snowy?"rgba(255,255,255,.85)":"rgba(139,233,255,.65)";for(let i=0;i<110;i++){const px=(i*97+frame*3)%1100,py=(i*61+frame*(snowy?1.2:7))%520;x.beginPath();x.moveTo(px,py);x.lineTo(px+(snowy?2:-3),py+(snowy?2:11));x.stroke()}}
- x.fillStyle="#eef0ff";x.font="700 15px system-ui";x.fillText(`Year ${(t*years).toFixed(1)} · ${weather.mode==="live"?"LIVE weather":"SIMULATED weather"}${weather.temp!=null?" · "+weather.temp+"°C":""}`,22,34);
+ if(rainy||snowy){x.strokeStyle=snowy?"rgba(255,255,255,.9)":"rgba(139,233,255,.65)";x.lineWidth=1.3;
+  for(let i=0;i<110;i++){const px=(i*97+frame*(snowy?1:3)+Math.sin(i+frame/20)*8)%1100,py=(i*61+frame*(snowy?1.2:7))%520;
+   x.beginPath();x.moveTo(px,py);x.lineTo(px+(snowy?2:-3),py+(snowy?2:11));x.stroke()}}
+ // celebration particles
+ particles=particles.filter(p=>p.life>0);
+ for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.life-=.016;
+  x.globalAlpha=Math.max(0,p.life);x.fillStyle=`hsl(${p.hue} 95% 68%)`;x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()}x.globalAlpha=1;
+ x.fillStyle=day>.55?"#10203c":"#eef0ff";x.font="700 15px system-ui";
+ x.fillText(`Year ${(t*years).toFixed(1)} · ${weather.mode==="live"?"LIVE weather":"SIMULATED weather"}${weather.temp!=null?" · "+weather.temp+"°C":""} · seed #${seedOf(settings()).toString(36).toUpperCase()}`,22,34);
 }
 async function liveWeather(){
- try{
-  const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=42.05&longitude=-82.60&current=temperature_2m,weather_code&timezone=America%2FToronto");
+ try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude=42.05&longitude=-82.60&current=temperature_2m,weather_code&timezone=America%2FToronto");
   if(!r.ok)throw new Error(r.status);const j=await r.json();
   weather={mode:"live",code:j.current.weather_code,temp:j.current.temperature_2m};
   $("live").innerHTML=`📡 <b>LIVE</b> Leamington weather ${j.current.temperature_2m}°C · code ${j.current.weather_code}<br>Source: Open-Meteo · ${j.current.time} America/Toronto`;
- }catch(e){weather={mode:"simulated",code:61,temp:null};$("live").classList.add("warn");$("live").innerHTML="📡 Live weather unavailable — city is using <b>simulated rain</b> (not live data). Source attempted: Open-Meteo."}
- draw();
+ }catch(e){weather={mode:"simulated",code:61,temp:null};$("live").classList.add("warn");
+  $("live").innerHTML="📡 Live weather unavailable — city is using <b>simulated rain</b> (not live data). Source attempted: Open-Meteo."}
 }
+
+/* ---------- interaction ---------- */
+$("city").addEventListener("pointerdown",ev=>{
+ const r=$("city").getBoundingClientRect(),mx=(ev.clientX-r.left)/r.width*1100,my=(ev.clientY-r.top)/r.height*560;
+ let best=null,bd=1e9;for(const b of buildings){const d=Math.abs(b.x+b.w/2-mx);if(d<bd){bd=d;best=b}}
+ if(!best||my<40)return;selected=best;unlock("inspector");burst(best.x+best.w/2,470,14);
+ const fate=best.final>=160?"🌆 <b>Thriving</b> — this timeline built a tower.":best.final>=90?"🏠 <b>Surviving</b> — modest, standing, still in the game.":"🏚️ <b>Collapsed</b> — this fork didn't make it. Effort re-routes it.";
+ $("inspector").innerHTML=`🔭 <b>Universe at percentile ${best.pct.toFixed(0)}</b> · final index <b>${best.final.toFixed(0)}</b> (today = 100)<br>${fate}<br><span class="small">One of 2,000 seeded timelines for “${presets[$("decision").value].label}”. Same seed, same fate — change a slider and watch it fork again.</span>`;
+});
 for(const id of["decision","effort","unc","risk","years","butterfly"])$(id).addEventListener("input",simulate);
-$("time").addEventListener("input",draw);$("run").onclick=()=>{$("time").value=100;simulate()};
-$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"⏸ Pause time":"⏯ Travel through time"};
-setInterval(()=>{frame++;if(playing){let v=+$("time").value+1;if(v>100)v=0;$("time").value=v}draw()},50);
-// self-tests (console)
-console.assert(Math.abs(mulberry32(1)()-mulberry32(1)())<1e-12,"seeded RNG reproducible");
-simulate();liveWeather();
+$("time").addEventListener("input",()=>{});
+$("run").onclick=()=>{$("time").value=100;simulate();burst(550,240,34);toast("🌌 Universe forked — seed #"+seedOf(settings()).toString(36).toUpperCase())};
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"⏸ Pause time":"⏯ Travel time"};
+$("daynight").onclick=()=>{dnMode=dnMode==="auto"?"day":dnMode==="day"?"night":"auto";
+ $("daynight").textContent=dnMode==="auto"?"🌗 Auto day/night":dnMode==="day"?"☀️ Always day":"🌙 Always night"};
+$("random").onclick=()=>{const r=Math.random;$("decision").value=Object.keys(presets)[Math.floor(r()*5)];
+ $("effort").value=20+r()*80;$("unc").value=10+r()*90;$("risk").value=r()*100;$("years").value=1+Math.floor(r()*15);
+ $("butterfly").value=Math.round(r()*100-50);seedSalt=Math.random().toString(36).slice(2,8);
+ $("time").value=100;simulate();burst(550,240,34);toast("🎲 Random universe generated — copy the link to keep it")};
+$("share").onclick=copyShare;$("copy2").onclick=copyShare;
+let last=0;function loop(ts){requestAnimationFrame(loop);if(ts-last<33)return;last=ts;frame++;
+ if(playing){let v=+$("time").value+1;if(v>100)v=0;$("time").value=v}draw()}
+requestAnimationFrame(loop);
+
+/* ---------- self-tests ---------- */
+(function tests(){let n=0,ok=0;const t=(name,cond)=>{n++;if(cond)ok++;console.assert(cond,"PARALLAX test: "+name)};
+ t("seeded RNG reproducible",mulberry32(1)()===mulberry32(1)());
+ t("different seeds differ",mulberry32(1)()!==mulberry32(2)());
+ t("hash stable",hash("parallax")===hash("parallax"));
+ t("hash sensitive",hash("parallax")!==hash("parallay"));
+ t("normal finite",Number.isFinite(normal(mulberry32(9))));
+ t("clamp",clamp(5,0,3)===3&&clamp(-1,0,3)===0);
+ t("lerp/mix",lerp(0,10,.5)===5&&mix([0,0,0],[10,20,30],.5)[1]===10);
+ t("5 presets",Object.keys(presets).length===5);
+ t("8 achievements",ACH.length===8);
+ t("36 citizens",citizens.length===36);
+ const hadSeed=loadFromURL();simulate();
+ t("110 buildings",buildings.length===110);
+ t("stats sane",lastStats&&lastStats.pSucc>=0&&lastStats.pSucc<=100&&lastStats.med>0);
+ t("share URL encodes decision",shareURL().includes("d="+$("decision").value));
+ t("seed code shown",$("seedcode").textContent.startsWith("#"));
+ if(hadSeed)toast("🌌 Loaded a shared universe — seed #"+seedOf(settings()).toString(36).toUpperCase());
+ $("tests").textContent=`🧪 ${ok}/${n} self-tests pass`;renderAch();liveWeather();
+})();
 </script></body></html>

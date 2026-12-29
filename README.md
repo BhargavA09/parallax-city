@@ -22,3 +22,14 @@ Open `index.html` in any browser. That's it.
 ## Author
 Bhargav Patel — full-stack engineer (React, TypeScript, Node.js, .NET/C#), M.Eng University of Windsor.
 Portfolio: https://bharg-patel.vercel.app/ · GitHub: https://github.com/BhargavA09
+
+## ✨ V2 — More creative
+- 🔗 **Shareable universe seed URL** — every setting + seed encoded in the link (`?d=learn&e=90&u=30&r=40&y=10&b=20&s=…`); anyone opening it sees your exact city. Copy-link button + visible seed code, URL updates live as you play
+- 🎲 **Random universe** generator with its own seed salt
+- 🌗 **Day/night cycle** — auto dawn→noon→dusk→night (or lock day/night): sun & moon arc, sky gradient, twinkling stars, aurora, shooting stars, drifting clouds, windows that light up at night
+- 👥 **36 citizens** who walk with bobbing legs, plus rotating speech bubbles
+- 👆 **Universe inspector** — tap/click any building for its percentile, final index and fate
+- 🏆 **8 achievements** (First Fork, Multiverse Explorer, Butterfly Whisperer, Skyline Optimist, Ruin Walker, Long Game, Universe Sharer, Timeline Inspector) with toast unlocks, persisted in localStorage
+- 🎆 Animations everywhere: staggered building growth, pulsing fork lines, beacon lights on mega-towers, celebration particles, animated gradient title, stat pop-ins — all 🔇 sound-free and `prefers-reduced-motion` respected
+- 📱 Mobile polish: touch-friendly sliders/buttons, tap-to-inspect, safe-area toast, responsive stats/achievements
+- 🧪 14 in-page self-tests, result shown in the header
