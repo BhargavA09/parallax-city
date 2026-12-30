@@ -33,3 +33,11 @@ Portfolio: https://bharg-patel.vercel.app/ · GitHub: https://github.com/Bhargav
 - 🎆 Animations everywhere: staggered building growth, pulsing fork lines, beacon lights on mega-towers, celebration particles, animated gradient title, stat pop-ins — all 🔇 sound-free and `prefers-reduced-motion` respected
 - 📱 Mobile polish: touch-friendly sliders/buttons, tap-to-inspect, safe-area toast, responsive stats/achievements
 - 🧪 14 in-page self-tests, result shown in the header
+
+## 🔮 V3 — Live Polymarket Probability District
+- **API used:** Polymarket Gamma API (free, public, no key/account): `GET https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=12`
+- Shows top 6 active markets by 24h volume with split probability bars (outcome prices normalized to %), 24h volume, liquidity, end date
+- **Entropy visualization:** binary entropy in bits per market (1.00 = coin-flip, near 0 = market confident); "Fork city at this uncertainty" sets Parallax uncertainty from entropy and butterfly from the leading probability
+- **Honest labelling:** LIVE/STALE badge with fetch timestamp + age, auto-refresh every 60s, stale after 90s; on API failure it shows no markets (or the last real fetch marked STALE) — never fake data
+- Market-implied probabilities are not guarantees and not financial advice
+- Self-tests now 20, including Polymarket parsing, entropy, bad-data rejection, and stale logic

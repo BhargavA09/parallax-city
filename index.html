@@ -42,9 +42,10 @@ canvas{width:100%;height:auto;aspect-ratio:1100/560;display:block;border-radius:
 #inspector{margin-top:12px;border:1px dashed #4a4f8f;border-radius:14px;padding:12px;background:#0a0d26;font-size:14px;line-height:1.55}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,90px);background:linear-gradient(90deg,#2a2107,#171a3d);border:1px solid var(--gold);color:#fff;border-radius:16px;padding:14px 18px;font-weight:700;box-shadow:0 18px 50px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,1.4,.4,1);z-index:50;max-width:92vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
+.poly{max-width:1280px;margin:0 auto 18px;padding:0 22px}.polygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.market{background:#0c0f2a;border:1px solid var(--line);border-radius:16px;padding:14px}.market h3{font-size:15px;line-height:1.35;margin:0 0 10px;min-height:40px}.probbar{height:18px;border-radius:999px;overflow:hidden;display:flex;background:#2a1030;border:1px solid #34386b}.probbar i{display:block;height:100%;transition:width .6s}.probbar .a{background:linear-gradient(90deg,#00b4ff,#39d98a)}.probbar .b{background:linear-gradient(90deg,#ff5c7a,#c792ff)}.outcomes{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#c7caef;margin-top:7px}.outcomes b{color:#fff}.market button{padding:9px;font-size:13px}.stale{color:var(--gold);font-weight:800}.fresh{color:var(--green);font-weight:800}
 footer{max-width:1280px;margin:auto;padding:0 22px 34px;color:#9aa0cf}
 @media(max-width:900px){main{grid-template-columns:1fr;padding:12px 12px 28px}header{padding:20px 14px 4px}.sub{font-size:16px}button{padding:15px}}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.ach{grid-template-columns:1fr 1fr}canvas{border-radius:12px}}
+@media(max-width:1000px){.polygrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.poly{padding:0 12px}.polygrid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.ach{grid-template-columns:1fr 1fr}canvas{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><span class="badge">✦ An original interactive universe · zero dependencies · 🔇 sound-free</span>
@@ -94,7 +95,14 @@ footer{max-width:1280px;margin:auto;padding:0 22px 34px;color:#9aa0cf}
 <p class="small">⚠️ Honest labelling: this is a <b>simulation for exploration</b>, not a prediction and not financial advice. Live weather is real only when labelled with source + timestamp; otherwise the city uses clearly-marked simulated weather.</p>
 </section>
 </main>
-<footer>PARALLAX — probability you can walk through. Monte Carlo · seeded RNG · shareable universe seeds · citizens · day/night · achievements · live free weather (Open-Meteo).</footer>
+<section class="poly" aria-label="Live Polymarket probabilities"><div class="card">
+<h2>🔮 Live Polymarket Probability District</h2>
+<p class="small">Real prediction-market prices from Polymarket's free public Gamma API — no key, no account. Prices are market-implied probabilities, <b>not guarantees and not financial advice</b>. Tap a market to bend Parallax uncertainty to match its entropy.</p>
+<div class="small live" id="polyStatus">📡 Polymarket: loading live markets…</div>
+<div class="polygrid" id="polyGrid"></div>
+<button id="polyRefresh" class="secondary">↻ Refresh Polymarket markets</button>
+</div></section>
+<footer>PARALLAX — probability you can walk through. Monte Carlo · seeded RNG · shareable universe seeds · citizens · day/night · achievements · live free weather (Open-Meteo) · live Polymarket probabilities (Gamma API).</footer>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -262,6 +270,51 @@ async function liveWeather(){
   $("live").innerHTML="📡 Live weather unavailable — city is using <b>simulated rain</b> (not live data). Source attempted: Open-Meteo."}
 }
 
+
+/* ---------- Polymarket live public data ---------- */
+const POLY_URL="https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=12";
+let polyFetchedAt=null,polyMarkets=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parseJsonArray(v){if(Array.isArray(v))return v;try{const x=JSON.parse(v);return Array.isArray(x)?x:[]}catch(_){return[]}}
+function normalizeMarket(m){
+ const outcomes=parseJsonArray(m.outcomes).map(String),raw=parseJsonArray(m.outcomePrices).map(Number);
+ if(!m.question||outcomes.length<2||raw.length<2||raw.some(x=>!Number.isFinite(x)||x<0||x>1))return null;
+ const sum=raw[0]+raw[1];if(sum<.9||sum>1.1)return null;
+ const p=raw[0]/sum,q=raw[1]/sum;
+ const entropy=-(p? p*Math.log2(p):0)-(q? q*Math.log2(q):0); // 0..1 bits for binary market
+ return{question:String(m.question),slug:String(m.slug||""),outcomes:[outcomes[0],outcomes[1]],probs:[p,q],entropy,
+  volume24hr:Number(m.volume24hr)||0,liquidity:Number(m.liquidityNum??m.liquidity)||0,endDate:m.endDate||null,updatedAt:m.updatedAt||null};
+}
+const fmtMoney=v=>v>=1e6?"$"+(v/1e6).toFixed(1)+"M":v>=1e3?"$"+(v/1e3).toFixed(1)+"k":"$"+v.toFixed(0);
+const isStale=(t,now=Date.now())=>!t||now-t>90000;
+function renderPoly(){
+ const age=polyFetchedAt?Math.round((Date.now()-polyFetchedAt)/1000):null,stale=isStale(polyFetchedAt);
+ $("polyStatus").classList.toggle("warn",stale);
+ $("polyStatus").innerHTML=polyFetchedAt?`📡 <span class="${stale?"stale":"fresh"}">${stale?"STALE":"LIVE"}</span> Polymarket Gamma API · fetched ${new Date(polyFetchedAt).toLocaleTimeString()} · ${age}s ago${stale?" · refresh recommended":""}<br>Source: gamma-api.polymarket.com/markets · sorted by 24h volume · auto-refresh 60s`:"📡 Polymarket unavailable — no markets shown rather than fake data. Source attempted: gamma-api.polymarket.com";
+ $("polyGrid").innerHTML=polyMarkets.map((m,i)=>`<article class="market"><h3>${esc(m.question)}</h3>
+ <div class="probbar" role="img" aria-label="${esc(m.outcomes[0])} ${(m.probs[0]*100).toFixed(1)} percent, ${esc(m.outcomes[1])} ${(m.probs[1]*100).toFixed(1)} percent"><i class="a" style="width:${m.probs[0]*100}%"></i><i class="b" style="width:${m.probs[1]*100}%"></i></div>
+ <div class="outcomes"><span>${esc(m.outcomes[0])} <b>${(m.probs[0]*100).toFixed(1)}%</b></span><span><b>${(m.probs[1]*100).toFixed(1)}%</b> ${esc(m.outcomes[1])}</span></div>
+ <p class="small">Entropy <b>${m.entropy.toFixed(2)} bits</b> ${m.entropy>.9?"· near coin-flip":m.entropy<.35?"· market is confident":"· contested"}<br>24h volume ${fmtMoney(m.volume24hr)} · liquidity ${fmtMoney(m.liquidity)}${m.endDate?`<br>Ends ${esc(new Date(m.endDate).toLocaleDateString())}`:""}</p>
+ <button data-poly="${i}">🌌 Fork city at this uncertainty</button></article>`).join("");
+ document.querySelectorAll("[data-poly]").forEach(btn=>btn.onclick=()=>{
+   const m=polyMarkets[+btn.dataset.poly];if(!m)return;
+   $("unc").value=Math.round(5+m.entropy*95);$("butterfly").value=Math.round((m.probs[0]-.5)*60);
+   simulate();burst(550,220,30);toast(`🔮 City bent to Polymarket entropy ${m.entropy.toFixed(2)} bits`);
+   document.querySelector("main").scrollIntoView({behavior:reduced?"auto":"smooth"});
+ });
+}
+async function livePolymarket(){
+ try{const r=await fetch(POLY_URL,{headers:{Accept:"application/json"}});if(!r.ok)throw new Error(r.status);
+  const j=await r.json();if(!Array.isArray(j))throw new Error("bad shape");
+  const parsed=j.map(normalizeMarket).filter(Boolean).slice(0,6);
+  if(!parsed.length)throw new Error("no valid markets");
+  polyMarkets=parsed;polyFetchedAt=Date.now();renderPoly();
+ }catch(e){if(!polyMarkets.length){polyFetchedAt=null;renderPoly()}
+  else{$("polyStatus").innerHTML=`📡 <span class="stale">STALE</span> Polymarket refresh failed — showing last real fetch from ${new Date(polyFetchedAt).toLocaleTimeString()}. No fake replacement data.`}}
+}
+setInterval(()=>{if(polyFetchedAt)renderPoly()},15000);
+setInterval(livePolymarket,60000);
+
 /* ---------- interaction ---------- */
 $("city").addEventListener("pointerdown",ev=>{
  const r=$("city").getBoundingClientRect(),mx=(ev.clientX-r.left)/r.width*1100,my=(ev.clientY-r.top)/r.height*560;
@@ -280,7 +333,7 @@ $("random").onclick=()=>{const r=Math.random;$("decision").value=Object.keys(pre
  $("effort").value=20+r()*80;$("unc").value=10+r()*90;$("risk").value=r()*100;$("years").value=1+Math.floor(r()*15);
  $("butterfly").value=Math.round(r()*100-50);seedSalt=Math.random().toString(36).slice(2,8);
  $("time").value=100;simulate();burst(550,240,34);toast("🎲 Random universe generated — copy the link to keep it")};
-$("share").onclick=copyShare;$("copy2").onclick=copyShare;
+$("share").onclick=copyShare;$("copy2").onclick=copyShare;$("polyRefresh").onclick=livePolymarket;
 let last=0;function loop(ts){requestAnimationFrame(loop);if(ts-last<33)return;last=ts;frame++;
  if(playing){let v=+$("time").value+1;if(v>100)v=0;$("time").value=v}draw()}
 requestAnimationFrame(loop);
@@ -297,12 +350,19 @@ requestAnimationFrame(loop);
  t("5 presets",Object.keys(presets).length===5);
  t("8 achievements",ACH.length===8);
  t("36 citizens",citizens.length===36);
+ const pm=normalizeMarket({question:"Test?",outcomes:'["Yes","No"]',outcomePrices:'["0.25","0.75"]',volume24hr:1234567});
+ t("polymarket parse",pm&&pm.probs[0]===.25&&pm.outcomes[1]==="No");
+ t("polymarket entropy coinflip",Math.abs(normalizeMarket({question:"x",outcomes:'["A","B"]',outcomePrices:'["0.5","0.5"]'}).entropy-1)<1e-9);
+ t("polymarket rejects fake/bad",normalizeMarket({question:"x",outcomes:'["A","B"]',outcomePrices:'["2","2"]'})===null);
+ t("polymarket stale logic",isStale(Date.now()-100000)&&!isStale(Date.now()));
+ t("polymarket money format",fmtMoney(1234567)==="$1.2M");
+ t("polymarket url public gamma",POLY_URL.startsWith("https://gamma-api.polymarket.com/markets?"));
  const hadSeed=loadFromURL();simulate();
  t("110 buildings",buildings.length===110);
  t("stats sane",lastStats&&lastStats.pSucc>=0&&lastStats.pSucc<=100&&lastStats.med>0);
  t("share URL encodes decision",shareURL().includes("d="+$("decision").value));
  t("seed code shown",$("seedcode").textContent.startsWith("#"));
  if(hadSeed)toast("🌌 Loaded a shared universe — seed #"+seedOf(settings()).toString(36).toUpperCase());
- $("tests").textContent=`🧪 ${ok}/${n} self-tests pass`;renderAch();liveWeather();
+ $("tests").textContent=`🧪 ${ok}/${n} self-tests pass`;renderAch();liveWeather();livePolymarket();
 })();
 </script></body></html>
